@@ -24,3 +24,31 @@ h1 {
     font-size: 24px;
     margin-bottom: 20px;
 }
+
+.filters {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filters label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+select,
+input[type="text"] {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.checkbox-label input {
+    width: 16px;
+    height: 16px;
+}
