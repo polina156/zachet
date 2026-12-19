@@ -43,3 +43,41 @@ const namesOutput = document.getElementById('names-output');
 const codeInput = document.getElementById('code-input');
 const searchBtn = document.getElementById('search-btn');
 const searchOutput = document.getElementById('search-output');
+function renderCatalog(items) {
+    catalogEl.innerHTML = '';
+
+    if (items.length === 0) {
+        catalogEl.innerHTML = 'Оборудование не найдено';
+        return;
+    }
+
+    for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        const row = document.createElement('div');
+        row.className = 'catalog-row';
+
+        const nameDiv = document.createElement('div');
+        nameDiv.textContent = item.name;
+
+        const codeDiv = document.createElement('div');
+        codeDiv.textContent = item.code;
+
+        const categoryDiv = document.createElement('div');
+        categoryDiv.textContent = item.category;
+
+        const statusDiv = document.createElement('div');
+        if (item.inStock) {
+            statusDiv.textContent = 'В наличии';
+            statusDiv.className = 'status-in';
+        } else {
+            statusDiv.textContent = 'Выдано';
+            statusDiv.className = 'status-out';
+        }
+
+        row.appendChild(nameDiv);
+        row.appendChild(codeDiv);
+        row.appendChild(categoryDiv);
+        row.appendChild(statusDiv);
+        catalogEl.appendChild(row);
+    }
+}
