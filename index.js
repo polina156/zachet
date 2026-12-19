@@ -36,63 +36,10 @@ const equipment = [
     },
 ];
 const categoryFilter = document.getElementById('category-filter');
-const categories = [...new Set(equipment.map(item => item.category))];
-categories.forEach(cat => {
-    const option = document.createElement('option');
-    option.value = cat;
-    option.textContent = cat;
-    categoryFilter.appendChild(option);
-});
 const inStockFilter = document.getElementById('in-stock-filter');
-
-function getFilteredItems() {
-    const selectedCategory = categoryFilter.value;
-    const onlyInStock = inStockFilter.checked;
-
-    return equipment.filter(item => {
-        const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
-        const matchesStock = !onlyInStock || item.inStock;
-        return matchesCategory && matchesStock;
-    });
-}
-
-function updateCatalog() {
-    renderCatalog(getFilteredItems());
-}
-
-categoryFilter.addEventListener('change', updateCatalog);
-inStockFilter.addEventListener('change', updateCatalog);
+const catalogEl = document.getElementById('catalog');
 const showNamesBtn = document.getElementById('show-names-btn');
 const namesOutput = document.getElementById('names-output');
-
-showNamesBtn.addEventListener('click', () => {
-    const filtered = getFilteredItems();
-
-    if (filtered.length === 0) {
-        namesOutput.textContent = 'Оборудование не найдено';
-        return;
-    }
-
-    const names = filtered.map(item => item.name);
-    namesOutput.textContent = names.join(', ');
-});
 const codeInput = document.getElementById('code-input');
 const searchBtn = document.getElementById('search-btn');
 const searchOutput = document.getElementById('search-output');
-
-searchBtn.addEventListener('click', () => {
-    const code = codeInput.value.trim().toLowerCase();
-
-    const found = equipment.find(item => item.code.toLowerCase() === code);
-
-    if (!found) {
-        searchOutput.textContent = 'Предмет с таким кодом не найден';
-        return;
-    }
-
-    searchOutput.innerHTML = `
-<strong>${found.name}</strong><br>
-${found.description}
-`;
-});
-
