@@ -97,7 +97,7 @@ function updateCatalog() {
 }
 
 categoryFilter.addEventListener('change', updateCatalog);
-inStockFilter.addEventListener('change', updateCatalog); 
+inStockFilter.addEventListener('change', updateCatalog);
 showNamesBtn.addEventListener('click', () => {
     const filtered = getFilteredItems();
 
@@ -108,4 +108,15 @@ showNamesBtn.addEventListener('click', () => {
 
     const names = filtered.map(item => item.name);
     namesOutput.textContent = names.join(', ');
+});
+searchBtn.addEventListener('click', () => {
+    const code = codeInput.value.trim().toLowerCase();
+    const found = equipment.find(item => item.code.toLowerCase() === code);
+
+    if (!found) {
+        searchOutput.textContent = 'Предмет с таким кодом не найден';
+        return;
+    }
+
+    searchOutput.innerHTML = `<b>${found.name}</b><br>${found.description}`;
 });
