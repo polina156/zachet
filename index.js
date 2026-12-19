@@ -82,19 +82,30 @@ function renderCatalog(items) {
     }
 }
 function getFilteredItems() {
-const selectedCategory = categoryFilter.value;
-const onlyInStock = inStockFilter.checked;
+    const selectedCategory = categoryFilter.value;
+    const onlyInStock = inStockFilter.checked;
 
-return equipment.filter(item => {
-const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
-const matchesStock = !onlyInStock || item.inStock;
-return matchesCategory && matchesStock;
-});
+    return equipment.filter(item => {
+        const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
+        const matchesStock = !onlyInStock || item.inStock;
+        return matchesCategory && matchesStock;
+    });
 }
 
 function updateCatalog() {
-renderCatalog(getFilteredItems());
+    renderCatalog(getFilteredItems());
 }
 
 categoryFilter.addEventListener('change', updateCatalog);
-inStockFilter.addEventListener('change', updateCatalog);
+inStockFilter.addEventListener('change', updateCatalog); 
+showNamesBtn.addEventListener('click', () => {
+    const filtered = getFilteredItems();
+
+    if (filtered.length === 0) {
+        namesOutput.textContent = 'Оборудование не найдено';
+        return;
+    }
+
+    const names = filtered.map(item => item.name);
+    namesOutput.textContent = names.join(', ');
+});
