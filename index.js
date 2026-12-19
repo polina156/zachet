@@ -35,3 +35,4 @@ const equipment = [
         description: "27-дюймовый IPS монитор для монтажа и работы."
     },
     ];
+    const categoryFilter = document.getElementById('category-filter');
