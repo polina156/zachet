@@ -86,3 +86,55 @@ input[type="text"] {
     padding: 15px 0;
     color: #777;
 }
+
+button {
+    padding: 9px 16px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.output {
+    margin-top: 10px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    color: #333;
+    min-height: 20px;
+}
+
+.search-block {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.search-block>label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search-row input {
+    flex: 1;
+}
+
+.search-result {
+    background: #f4f6f8;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    min-height: 50px;
+}
