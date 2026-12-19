@@ -76,3 +76,23 @@ showNamesBtn.addEventListener('click', () => {
     const names = filtered.map(item => item.name);
     namesOutput.textContent = names.join(', ');
 });
+const codeInput = document.getElementById('code-input');
+const searchBtn = document.getElementById('search-btn');
+const searchOutput = document.getElementById('search-output');
+
+searchBtn.addEventListener('click', () => {
+    const code = codeInput.value.trim().toLowerCase();
+
+    const found = equipment.find(item => item.code.toLowerCase() === code);
+
+    if (!found) {
+        searchOutput.textContent = 'Предмет с таким кодом не найден';
+        return;
+    }
+
+    searchOutput.innerHTML = `
+<strong>${found.name}</strong><br>
+${found.description}
+`;
+});
+
