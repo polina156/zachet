@@ -62,3 +62,17 @@ function updateCatalog() {
 
 categoryFilter.addEventListener('change', updateCatalog);
 inStockFilter.addEventListener('change', updateCatalog);
+const showNamesBtn = document.getElementById('show-names-btn');
+const namesOutput = document.getElementById('names-output');
+
+showNamesBtn.addEventListener('click', () => {
+    const filtered = getFilteredItems();
+
+    if (filtered.length === 0) {
+        namesOutput.textContent = 'Оборудование не найдено';
+        return;
+    }
+
+    const names = filtered.map(item => item.name);
+    namesOutput.textContent = names.join(', ');
+});
