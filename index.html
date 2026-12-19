@@ -11,22 +11,26 @@
 <body>
     <div class="container">
         <h1>Каталог оборудования</h1>
+
         <div class="filters">
             <label>
                 Категория
-                <select id="category-filters">
+                <select id="category-filter">
                     <option value="all">Все категории</option>
+                    <option value="Техника для съёмки">Техника для съёмки</option>
+                    <option value="Звук и студия">Звук и студия</option>
+                    <option value="Компьютерная техника">Компьютерная техника</option>
                 </select>
             </label>
+
             <label class="checkbox-label">
-                <input type="checkbox" id="in-stock-filters">
+                <input type="checkbox" id="in-stock-filter">
                 Только в наличии
             </label>
         </div>
+
         <div id="catalog" class="catalog"></div>
     </div>
-    </div>
-
 </body>
 
 </html>
