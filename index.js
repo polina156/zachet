@@ -43,3 +43,22 @@ categories.forEach(cat => {
     option.textContent = cat;
     categoryFilter.appendChild(option);
 });
+const inStockFilter = document.getElementById('in-stock-filter');
+
+function getFilteredItems() {
+    const selectedCategory = categoryFilter.value;
+    const onlyInStock = inStockFilter.checked;
+
+    return equipment.filter(item => {
+        const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
+        const matchesStock = !onlyInStock || item.inStock;
+        return matchesCategory && matchesStock;
+    });
+}
+
+function updateCatalog() {
+    renderCatalog(getFilteredItems());
+}
+
+categoryFilter.addEventListener('change', updateCatalog);
+inStockFilter.addEventListener('change', updateCatalog);
