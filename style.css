@@ -52,3 +52,37 @@ input[type="text"] {
     width: 16px;
     height: 16px;
 }
+
+.catalog {
+    margin-bottom: 25px;
+    border-top: 1px solid #eee;
+}
+
+.catalog-row {
+    display: grid;
+    grid-template-columns: 1fr 80px 160px 110px;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    align-items: center;
+}
+
+.catalog-name {
+    font-weight: 600;
+}
+
+.status-in {
+    color: #1a7f37;
+    font-weight: 600;
+}
+
+.status-out {
+    color: #b42318;
+    font-weight: 600;
+}
+
+.empty-message {
+    padding: 15px 0;
+    color: #777;
+}
